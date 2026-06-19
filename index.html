@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأحياء التفاعلية - الصف الأول الثانوي</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🧬 منصة الأحياء التفاعلية</h1>
+                <p>الصف الأول الثانوي</p>
+            </div>
+            <div class="score-display">
+                <span id="scoreDisplay">0 / 0</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="screen active">
+                <div class="welcome-section">
+                    <h2>اختر الفصل الذي تريد الاختبار فيه</h2>
+                    <div class="home-controls">
+                        <div class="sort-group">
+                            <label for="sortSelect">رتب الفصول حسب</label>
+                            <select id="sortSelect">
+                                <option value="number">رقم الفصل</option>
+                                <option value="questions">عدد الأسئلة</option>
+                                <option value="name">اسم الفصل</option>
+                            </select>
+                        </div>
+                        <button id="exitMenuBtn" class="btn secondary">خروج</button>
+                    </div>
+                    <div class="chapters-grid">
+                        <button class="chapter-btn" data-chapter="1">
+                            <span class="chapter-icon">🕌</span>
+                            <span class="chapter-number">الفصل الأول</span>
+                            <span class="chapter-title">المقدمة وطرق الدراسة</span>
+                            <span class="question-count">20 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="2">
+                            <span class="chapter-icon">🔡</span>
+                            <span class="chapter-number">الفصل الثاني</span>
+                            <span class="chapter-title">التصنيف</span>
+                            <span class="question-count">18 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="3">
+                            <span class="chapter-icon">🦠</span>
+                            <span class="chapter-number">الفصل الثالث</span>
+                            <span class="chapter-title">الفيروسات والبكتيريا</span>
+                            <span class="question-count">22 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="4">
+                            <span class="chapter-icon">🦧</span>
+                            <span class="chapter-number">الفصل الرابع</span>
+                            <span class="chapter-title">البكتيريا</span>
+                            <span class="question-count">16 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="5">
+                            <span class="chapter-icon">🖄</span>
+                            <span class="chapter-number">الفصل الخامس</span>
+                            <span class="chapter-title">الفطريات</span>
+                            <span class="question-count">10 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="6">
+                            <span class="chapter-icon">🦦</span>
+                            <span class="chapter-number">الفصل السادس</span>
+                            <span class="chapter-title">مدخل الحيوانات</span>
+                            <span class="question-count">12 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="7">
+                            <span class="chapter-icon">🐛</span>
+                            <span class="chapter-number">الفصل السابع</span>
+                            <span class="chapter-title">الديدان والرخويات</span>
+                            <span class="question-count">24 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                        <button class="chapter-btn" data-chapter="8">
+                            <span class="chapter-icon">🦗</span>
+                            <span class="chapter-number">الفصل الثامن</span>
+                            <span class="chapter-title">المفصليات</span>
+                            <span class="question-count">18 سؤال</span>
+                            <span class="chapter-stats">لم يتم الأداء بعد</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quizScreen" class="screen">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div class="progress-info">
+                            <span id="progressText">السؤال 0 من 0</span>
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                        <button class="back-btn" id="backBtn">← العودة</button>
+                    </div>
+
+                    <div class="quiz-content">
+                        <div id="questionContainer">
+                            <h3 id="questionText" class="question-text"></h3>
+                            <div id="answersContainer" class="answers-container"></div>
+                            <div id="answerFeedback" class="answer-feedback"></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button id="prevBtn" class="nav-btn" disabled>السابق</button>
+                        <button id="skipBtn" class="nav-btn">تخطي</button>
+                        <button id="nextBtn" class="nav-btn primary">التالي</button>
+                        <button id="quitBtn" class="nav-btn secondary">خروج</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="screen">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h2>نتائج الاختبار</h2>
+                        <div id="scoreCircle" class="score-circle">
+                            <div class="score-text">
+                                <span id="finalScore">0</span>
+                                <span>/</span>
+                                <span id="totalQuestions">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-details">
+                        <div class="stat-card">
+                            <span class="stat-label">النسبة المئوية</span>
+                            <span id="percentage" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">الإجابات الصحيحة</span>
+                            <span id="correctCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">الإجابات الخاطئة</span>
+                            <span id="wrongCount" class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>مراجعة الإجابات</h3>
+                        <div id="reviewContainer" class="review-container"></div>
+                    </div>
+
+                    <div class="results-footer">
+                        <button id="retryBtn" class="btn primary">إعادة الاختبار</button>
+                        <button id="homeBtn" class="btn secondary">العودة للرئيسية</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="questions-data.js"></script>
+    <script src="answers-hints.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
